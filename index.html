@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaza Chat · Chat gratis en español</title>
+<meta name="description" content="Chat gratis en español con salas por temas y regiones. Elige un apodo, entra y charla en directo.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe7f3;color:#1b2a41;font:13px/1.5 Verdana,Tahoma,sans-serif}
+a{color:#0b3fa8}
+#wrap{max-width:1100px;margin:0 auto;background:#fff;border:1px solid #9fb3d1;border-top:0;min-height:100vh}
+#top{background:linear-gradient(#1f55c9,#0b2f86);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:800 30px Verdana,sans-serif;letter-spacing:-1px;text-shadow:0 2px 0 #08215f}
+.logo span{color:#ffe04a}
+.tag{font-size:12px;color:#cfe0ff}
+#nav{background:#0a2468;display:flex;flex-wrap:wrap}
+#nav a{color:#fff;text-decoration:none;padding:8px 16px;font-weight:700;border-right:1px solid #1a3d94}
+#nav a:hover,#nav a:focus-visible{background:#ffe04a;color:#0a2468}
+.ad{border:1px dashed #9fb3d1;background:#f4f7fc;color:#6b7c99;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center}
+.ad.top{margin:10px 12px;min-height:90px}
+.ad.box{min-height:250px}
+#cols{display:grid;grid-template-columns:230px 1fr 230px;gap:12px;padding:0 12px 12px}
+.box{border:1px solid #9fb3d1;margin-bottom:12px;background:#fff}
+.box h2{margin:0;padding:5px 9px;font-size:12px;color:#fff;background:linear-gradient(#3b73e0,#1b4bb8)}
+.box .in{padding:9px}
+label{display:block;font-weight:700;margin:6px 0 2px}
+input,select{width:100%;padding:6px;border:1px solid #8aa0c4;font:inherit;background:#fff;color:#1b2a41}
+.btn{display:block;width:100%;margin-top:10px;padding:9px;border:1px solid #b88a00;background:linear-gradient(#ffeb7a,#ffd21f);color:#3a2b00;font:800 13px Verdana,sans-serif;cursor:pointer}
+.btn:hover{background:#ffe04a}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:1px}
+.cat{font-weight:700;color:#0b3fa8;margin:8px 0 2px}
+.rm{display:block;padding:3px 4px;text-decoration:none;border-bottom:1px dotted #c4d1e6;cursor:pointer;background:none;border-width:0 0 1px;border-style:dotted;border-color:#c4d1e6;width:100%;text-align:left;font:inherit;color:#0b3fa8}
+.rm:hover{background:#eaf1ff}
+.rm.on{background:#fff4b8;font-weight:700}
+#chat{border:1px solid #9fb3d1;background:#0e1a33;min-height:540px;display:flex;flex-direction:column;margin-bottom:12px}
+#chatbar{background:linear-gradient(#3b73e0,#1b4bb8);color:#fff;padding:5px 9px;font-size:12px;display:flex;justify-content:space-between}
+#welcome{padding:22px;color:#d6e2fa;background:#fff;color:#1b2a41;flex:1}
+#welcome h1{margin:0 0 8px;font-size:22px;color:#0b3fa8}
+#welcome ul{padding-left:18px}
+#chat iframe{flex:1;border:0;width:100%;min-height:500px;background:#fff}
+.news li{margin-bottom:6px}
+#foot{border-top:1px solid #9fb3d1;background:#eef3fb;text-align:center;padding:12px;font-size:11px;color:#51627f}
+#foot a{margin:0 6px}
+#cookies{position:fixed;left:10px;right:10px;bottom:10px;max-width:620px;margin:auto;background:#fff;border:2px solid #1b4bb8;padding:10px;display:none;gap:10px;align-items:center;font-size:12px;z-index:9}
+#cookies button{padding:6px 10px;cursor:pointer;font:inherit}
+@media (max-width:900px){#cols{grid-template-columns:1fr}.logo{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="top">
+    <div class="logo">Plaza<span>Chat</span></div>
+    <div class="tag">Chat gratis en español · Sin registro · Entra en 10 segundos</div>
+  </div>
+  <div id="nav"><a href="#">Inicio</a><a href="#salas">Salas</a><a href="#normas">Normas</a><a href="#ayuda">Ayuda</a><a href="#contacto">Contacto</a></div>
+
+  <!-- ANUNCIO CABECERA (728x90): pega aquí el código de AdSense cuando te aprueben -->
+  <div class="ad top">Espacio publicitario 728×90</div>
+
+  <div id="cols">
+    <aside>
+      <div class="box">
+        <h2>Entrar al chat</h2>
+        <div class="in">
+          <label for="nick">Tu apodo</label>
+          <input id="nick" maxlength="20" placeholder="Ej: Marta_27" autocomplete="off">
+          <label for="room">Sala</label>
+          <select id="room"></select>
+          <button class="btn" id="enter" type="button">ENTRAR AL CHAT</button>
+        </div>
+      </div>
+      <div class="box" id="salas">
+        <h2>Salas</h2>
+        <div class="in" id="roomlist"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div id="chat">
+        <div id="chatbar"><span id="cb-room">Bienvenido</span><span id="cb-srv"></span></div>
+        <div id="welcome">
+          <h1>Bienvenido a Plaza Chat</h1>
+          <p>Elige un apodo, escoge una sala y pulsa <b>Entrar al chat</b>. Se abrirá aquí mismo, sin descargar nada.</p>
+          <ul>
+            <li>Gratis y sin registro.</li>
+            <li>Salas generales, por regiones y por temas.</li>
+            <li>También puedes entrar con mIRC u otro programa IRC.</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <!-- ANUNCIO LATERAL (300x250) -->
+      <div class="ad box">Espacio publicitario 300×250</div>
+      <div class="box" id="normas" style="margin-top:12px">
+        <h2>Normas</h2>
+        <div class="in"><ul style="padding-left:16px;margin:0">
+          <li>Respeta a los demás.</li>
+          <li>Prohibido el contenido sexual, ilegal o con menores.</li>
+          <li>Nada de spam ni publicidad.</li>
+          <li>Los moderadores pueden expulsar a quien incumpla.</li>
+        </ul></div>
+      </div>
+      <div class="box" id="ayuda">
+        <h2>Ayuda</h2>
+        <div class="in news"><ul style="padding-left:16px;margin:0">
+          <li>¿Apodo ocupado? Prueba otro.</li>
+          <li>¿Quieres ser moderador? Escríbenos.</li>
+        </ul>
+        <p id="contacto" style="margin:8px 0 0">Contacto: <a href="mailto:contacto@tudominio.com">contacto@tudominio.com</a></p></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="foot">
+    <a href="#">Aviso legal</a><a href="#">Política de privacidad</a><a href="#">Política de cookies</a>
+    <div>© 2026 Plaza Chat</div>
+  </div>
+</div>
+
+<div id="cookies" role="dialog" aria-label="Cookies">
+  <span>Usamos cookies propias y de terceros (publicidad) para que la web funcione y financiarla.</span>
+  <button id="ck-ok">Aceptar</button><button id="ck-no">Rechazar</button>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN: cambia aquí tu servidor y tus salas ===== */
+var CONFIG = {
+  server: "irc.libera.chat",   // con tu servidor propio: "irc.tudominio.com"
+  groups: [
+    {t: "Generales", r: ["#plaza-general", "#plaza-amistad", "#plaza-mayores30"]},
+    {t: "Regiones",  r: ["#plaza-espana", "#plaza-mexico", "#plaza-argentina", "#plaza-colombia"]},
+    {t: "Temas",     r: ["#plaza-musica", "#plaza-juegos", "#plaza-tecno", "#plaza-deportes"]}
+  ]
+};
+/* =============================================================== */
+var sel = document.getElementById("room"), list = document.getElementById("roomlist");
+CONFIG.groups.forEach(function(g){
+  var h = document.createElement("div"); h.className = "cat"; h.textContent = g.t; list.appendChild(h);
+  g.r.forEach(function(name){
+    var o = document.createElement("option"); o.value = name; o.textContent = name; sel.appendChild(o);
+    var b = document.createElement("button"); b.type = "button"; b.className = "rm"; b.textContent = name;
+    b.onclick = function(){ sel.value = name; mark(); if (document.getElementById("kiwi")) openChat(); };
+    list.appendChild(b);
+  });
+});
+function mark(){
+  [].forEach.call(list.querySelectorAll(".rm"), function(x){ x.classList.toggle("on", x.textContent === sel.value); });
+}
+sel.onchange = mark; mark();
+function openChat(){
+  var nick = document.getElementById("nick").value.replace(/[^A-Za-z0-9_\-\[\]\\`^{}|]/g, "");
+  if (!nick) nick = "Plaza" + Math.floor(Math.random() * 9000 + 1000);
+  document.getElementById("nick").value = nick;
+  var chat = document.getElementById("chat"), old = document.getElementById("kiwi");
+  if (old) old.remove();
+  document.getElementById("welcome").style.display = "none";
+  var f = document.createElement("iframe");
+  f.id = "kiwi"; f.title = "Chat " + sel.value;
+  f.src = "https://kiwiirc.com/nextclient/#irc://" + CONFIG.server + "/" + encodeURIComponent(sel.value) + "?nick=" + encodeURIComponent(nick);
+  chat.appendChild(f);
+  document.getElementById("cb-room").textContent = sel.value;
+  document.getElementById("cb-srv").textContent = CONFIG.server;
+}
+document.getElementById("enter").onclick = openChat;
+
+var ck = document.getElementById("cookies");
+try { if (!localStorage.getItem("ck")) ck.style.display = "flex"; } catch(e) { ck.style.display = "flex"; }
+function closeCk(v){ try { localStorage.setItem("ck", v); } catch(e) {} ck.style.display = "none"; }
+document.getElementById("ck-ok").onclick = function(){ closeCk("1"); };
+document.getElementById("ck-no").onclick = function(){ closeCk("0"); };
+</script>
+</body>
+</html>
